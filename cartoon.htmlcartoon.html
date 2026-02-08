@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>5-минутный мультфильм</title>
+  <style>
+    body {
+      margin: 0;
+      background: #87ceeb;
+    }
+    canvas {
+      display: block;
+      margin: auto;
+      background: #87ceeb;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="scene" width="800" height="450"></canvas>
+
+<script>
+const canvas = document.getElementById("scene");
+const ctx = canvas.getContext("2d");
+
+let startTime = Date.now();
+const duration = 300000; // 5 минут = 300 000 мс
+
+function drawScene(time) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Фон
+  ctx.fillStyle = "#87ceeb";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Земля
+  ctx.fillStyle = "#3cb371";
+  ctx.fillRect(0, 350, 800, 100);
+
+  // Солнце
+  ctx.beginPath();
+  ctx.arc(700, 80, 40, 0, Math.PI * 2);
+  ctx.fillStyle = "yellow";
+  ctx.fill();
+
+  // Персонаж
+  let x = (time / 20) % 850 - 50;
+
+  ctx.fillStyle = "#ff6347";
+  ctx.beginPath();
+  ctx.arc(x, 300, 25, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Текст сцены
+  ctx.fillStyle = "black";
+  ctx.font = "20px Arial";
+
+  if (time < 100000) {
+    ctx.fillText("Сцена 1: Начало истории", 20, 30);
+  } else if (time < 200000) {
+    ctx.fillText("Сцена 2: Приключение", 20, 30);
+  } else {
+    ctx.fillText("Сцена 3: Финал", 20, 30);
+  }
+}
+
+function animate() {
+  let currentTime = Date.now() - startTime;
+
+  if (currentTime < duration) {
+    drawScene(currentTime);
+    requestAnimationFrame(animate);
+  } else {
+    ctx.fillStyle = "black";
+    ctx.font = "30px Arial";
+    ctx.fillText("Конец 🎬", 340, 220);
+  }
+}
+
+animate();
+</script>
+
+</body>
+</html>
